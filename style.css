@@ -1,0 +1,119 @@
+/* ============================================================
+   MAFYA / KURTADAM - STİL
+   ============================================================ */
+:root {
+  --bg: #0c0e1f;
+  --bg2: #161a33;
+  --card: #1e2342;
+  --card-soft: #283056;
+  --text: #f1f3ff;
+  --muted: #97a0c6;
+  --primary: #6c5ce7;
+  --night: #3742a8;
+  --day: #f5a623;
+  --bad: #e74c3c;
+  --ok: #2ecc71;
+  --radius: 18px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(1000px 600px at 50% -10%, #232a5e 0%, var(--bg) 60%);
+  color: var(--text); min-height: 100vh; padding: 16px; display: flex; justify-content: center;
+}
+.app { width: 100%; max-width: 560px; }
+.screen { display: none; animation: fadeIn 0.35s ease; }
+.screen.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.brand { text-align: center; margin: 10px 0 20px; }
+.brand h1 { font-size: 40px; font-weight: 900; letter-spacing: 3px; }
+.tagline { color: var(--muted); margin-top: 6px; font-size: 14.5px; }
+
+.card { background: var(--card); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow); }
+.card h2 { font-size: 18px; margin-bottom: 14px; }
+.card.center { text-align: center; }
+.muted { color: var(--muted); }
+
+/* Oyuncular */
+.players-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+.player-row { display: flex; align-items: center; gap: 10px; }
+.player-row input {
+  flex: 1; background: var(--bg2); border: 1px solid #343c69; color: var(--text);
+  padding: 12px 14px; border-radius: 12px; font-size: 16px;
+}
+.player-row input:focus { outline: none; border-color: var(--primary); }
+.btn-remove { background: transparent; border: none; color: var(--bad); font-size: 18px; cursor: pointer; padding: 6px 10px; }
+
+.setting-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #2e3563; }
+.setting-row label { color: var(--muted); }
+.setting-row input { width: 80px; background: var(--bg2); border: 1px solid #343c69; color: var(--text); padding: 10px; border-radius: 10px; text-align: center; font-size: 16px; }
+.setting-row input:focus { outline: none; border-color: var(--primary); }
+.check-row { display: flex; align-items: center; gap: 10px; padding: 12px 0; color: var(--muted); cursor: pointer; border-bottom: 1px solid #2e3563; }
+.check-row input { width: 20px; height: 20px; accent-color: var(--primary); }
+.role-summary { margin-top: 14px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.role-summary b { color: var(--text); }
+
+/* Butonlar */
+.btn { border: none; border-radius: 14px; padding: 14px 20px; font-size: 16px; font-weight: 700; cursor: pointer; transition: transform 0.08s, filter 0.15s; color: #fff; width: 100%; margin-bottom: 8px; }
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-lg { padding: 18px; font-size: 18px; }
+.btn-primary { background: linear-gradient(135deg, var(--primary), #4a3fc0); }
+.btn-primary:hover { filter: brightness(1.1); }
+.btn-pass { background: linear-gradient(135deg, var(--day), #e67e22); }
+.btn-ghost { background: transparent; border: 1px dashed #4a5286; color: var(--muted); }
+.btn-ghost:hover { border-color: var(--primary); color: var(--text); }
+
+/* Rol kartı (basılı tut) */
+.big-name { font-size: 34px; margin: 8px 0 18px; }
+.role-card { position: relative; min-height: 220px; border-radius: 16px; margin: 0 0 18px; overflow: hidden; user-select: none; }
+.role-card .role-front, .role-card .role-back {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 10px; padding: 20px; text-align: center;
+}
+.role-card .role-front { background: linear-gradient(160deg, #2a3170, #1e2342); color: var(--muted); font-size: 17px; }
+.role-card .role-back { background: linear-gradient(160deg, #2e2350, #3a1f3f); opacity: 0; }
+.role-card.show .role-front { opacity: 0; }
+.role-card.show .role-back { opacity: 1; }
+.role-emoji { font-size: 64px; }
+.role-title { font-size: 28px; font-weight: 900; }
+.role-desc { color: var(--muted); font-size: 14.5px; line-height: 1.5; max-width: 320px; }
+
+/* Faz ekranı */
+.phase-icon { font-size: 72px; margin-bottom: 8px; }
+.phase-icon.small { font-size: 40px; margin-bottom: 4px; }
+#phase-title { font-size: 30px; margin-bottom: 10px; }
+.phase-text { color: var(--muted); font-size: 16px; line-height: 1.6; margin-bottom: 22px; }
+.phase-text b { color: var(--text); }
+.phase-text .dead { color: var(--bad); font-weight: 800; }
+.phase-text .safe { color: var(--ok); font-weight: 800; }
+
+/* Aksiyon ekranı */
+.action-head { text-align: center; margin-bottom: 16px; }
+.action-head h2 { font-size: 24px; margin: 4px 0; }
+.pick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+.pick-cell {
+  background: var(--card-soft); border: 2px solid transparent; border-radius: 12px;
+  padding: 16px 10px; font-weight: 700; font-size: 16px; cursor: pointer; text-align: center;
+  transition: transform 0.08s, border-color 0.15s; user-select: none;
+}
+.pick-cell:active { transform: scale(0.96); }
+.pick-cell.selected { border-color: var(--primary); background: rgba(108,92,231,0.22); }
+.pick-cell.self { outline: 1px dashed #4a5286; }
+
+/* Kazanan */
+.trophy { font-size: 72px; }
+#winner-name { font-size: 30px; margin: 8px 0 4px; }
+.roster { display: flex; flex-direction: column; gap: 8px; margin: 18px 0; text-align: left; }
+.roster-row { display: flex; justify-content: space-between; background: var(--bg2); padding: 12px 14px; border-radius: 10px; }
+.roster-row.dead { opacity: 0.55; }
+.roster-row .r-name { font-weight: 700; }
+.roster-row .r-role { color: var(--muted); }
+.roster-row.wolf .r-role { color: #ff8174; }
+
+@media (max-width: 480px) {
+  .brand h1 { font-size: 32px; }
+  .role-title { font-size: 24px; }
+}

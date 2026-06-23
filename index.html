@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mafya / Kurtadam</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- ================= KURULUM ================= -->
+    <section id="setup-screen" class="screen active">
+      <header class="brand">
+        <h1>🐺 KURTADAM</h1>
+        <p class="tagline">Tek cihaz, sesli anlatıcı. Geceyi de gündüzü de uygulama yönetir.</p>
+      </header>
+
+      <div class="card">
+        <h2>Oyuncular</h2>
+        <div id="players-list" class="players-list"></div>
+        <button id="add-player-btn" class="btn btn-ghost">+ Oyuncu Ekle</button>
+      </div>
+
+      <div class="card">
+        <h2>Roller</h2>
+        <div class="setting-row">
+          <label for="wolf-count">🐺 Kurtadam sayısı</label>
+          <input type="number" id="wolf-count" min="1" max="5" value="1" />
+        </div>
+        <label class="check-row"><input type="checkbox" id="has-doctor" checked /> <span>🩺 Doktor (her gece birini korur)</span></label>
+        <label class="check-row"><input type="checkbox" id="has-seer" checked /> <span>🔮 Medyum (her gece birini sorgular)</span></label>
+        <p class="role-summary" id="role-summary"></p>
+      </div>
+
+      <button id="start-game-btn" class="btn btn-primary btn-lg">Rolleri Dağıt</button>
+    </section>
+
+    <!-- ================= ROL GÖSTERME ================= -->
+    <section id="reveal-screen" class="screen">
+      <div class="card center">
+        <p class="muted">Telefonu sıradaki oyuncuya ver</p>
+        <h2 id="reveal-player" class="big-name">Oyuncu</h2>
+        <div id="role-card" class="role-card hidden-role">
+          <div class="role-front">Rolünü görmek için <b>basılı tut</b></div>
+          <div class="role-back">
+            <div class="role-emoji" id="role-emoji">🐺</div>
+            <div class="role-title" id="role-title">Rol</div>
+            <div class="role-desc" id="role-desc"></div>
+          </div>
+        </div>
+        <button id="reveal-next-btn" class="btn btn-primary btn-lg">Gördüm, Sıradaki</button>
+      </div>
+    </section>
+
+    <!-- ================= FAZ GEÇİŞ / ANLATICI ================= -->
+    <section id="phase-screen" class="screen">
+      <div class="card center">
+        <div class="phase-icon" id="phase-icon">🌙</div>
+        <h2 id="phase-title">Gece</h2>
+        <p class="phase-text" id="phase-text"></p>
+        <button id="phase-next-btn" class="btn btn-primary btn-lg">Devam</button>
+      </div>
+    </section>
+
+    <!-- ================= AKSİYON (oyuncu seç) ================= -->
+    <section id="action-screen" class="screen">
+      <div class="action-head">
+        <div class="phase-icon small" id="action-icon">🐺</div>
+        <h2 id="action-title">Kurtadamlar</h2>
+        <p class="muted" id="action-text"></p>
+      </div>
+      <div class="pick-grid" id="pick-grid"></div>
+      <button id="action-skip-btn" class="btn btn-ghost">Kimseyi seçme / Atla</button>
+      <button id="action-confirm-btn" class="btn btn-primary btn-lg" disabled>Onayla</button>
+    </section>
+
+    <!-- ================= MEDYUM SONUCU ================= -->
+    <section id="seer-screen" class="screen">
+      <div class="card center">
+        <p class="muted">Telefonu <b id="seer-name">Medyum</b>'a ver</p>
+        <h2>Sorgu sonucu</h2>
+        <div id="seer-result-card" class="role-card hidden-role">
+          <div class="role-front">Sonucu görmek için <b>basılı tut</b></div>
+          <div class="role-back">
+            <div class="role-emoji" id="seer-emoji">❓</div>
+            <div class="role-title" id="seer-target">—</div>
+            <div class="role-desc" id="seer-verdict"></div>
+          </div>
+        </div>
+        <button id="seer-next-btn" class="btn btn-primary btn-lg">Tamam</button>
+      </div>
+    </section>
+
+    <!-- ================= GÜNDÜZ OYLAMA ================= -->
+    <section id="vote-screen" class="screen">
+      <div class="action-head">
+        <div class="phase-icon small">☀️</div>
+        <h2>Oylama</h2>
+        <p class="muted">Tartışın ve asılacak kişiyi seçin.</p>
+      </div>
+      <div class="pick-grid" id="vote-grid"></div>
+      <button id="vote-skip-btn" class="btn btn-ghost">Kimse asılmasın</button>
+      <button id="vote-confirm-btn" class="btn btn-pass btn-lg" disabled>Bu kişiyi as</button>
+    </section>
+
+    <!-- ================= KAZANAN ================= -->
+    <section id="winner-screen" class="screen">
+      <div class="card center">
+        <div class="trophy" id="winner-emoji">🏆</div>
+        <h2 id="winner-name">Kazanan</h2>
+        <p class="muted" id="winner-text"></p>
+        <div class="roster" id="final-roster"></div>
+        <button id="play-again-btn" class="btn btn-primary btn-lg">Aynı Kadroyla Tekrar</button>
+        <button id="back-setup-btn" class="btn btn-ghost">Ayarlara Dön</button>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
